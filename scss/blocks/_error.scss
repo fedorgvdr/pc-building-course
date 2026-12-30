@@ -1,0 +1,131 @@
+@use '../vars' as *;
+@use '../mixins' as *;
+
+// ===== error (страница 404) =====
+.error {
+    position: relative;
+    display: flex;
+    align-items: center;
+    min-height: 100vh;
+    padding: 180px 0 120px;
+    overflow: hidden;
+
+    // фиолетовое свечение за цифрами
+    &::before {
+        content: '';
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        width: 900px;
+        height: 600px;
+        transform: translate(-50%, -60%);
+        background: radial-gradient(closest-side, rgba(#7c6afa, 0.28), transparent);
+        pointer-events: none;
+    }
+
+    &__container {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+    }
+
+    &__visual {
+        position: relative;
+        padding: 0 130px;
+    }
+
+    &__code {
+        @include text(260px, 1, 700);
+        letter-spacing: -6px;
+        background: $g-purple;
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+    }
+
+    &__arc {
+        position: absolute;
+        width: 79px;
+
+        &--left {
+            left: 0;
+            top: 20px;
+        }
+
+        &--right {
+            right: 0;
+            bottom: 30px;
+            width: 92px;
+            transform: rotate(180deg);
+        }
+    }
+
+    &__title {
+        margin-top: 24px;
+    }
+
+    &__text {
+        margin-top: 35px;
+    }
+
+    &__actions {
+        display: flex;
+        gap: 30px;
+        margin-top: 61px;
+    }
+
+    @include media(md) {
+        padding: 140px 0 100px;
+
+        &__visual {
+            padding: 0 90px;
+        }
+
+        &__code {
+            @include text(180px, 1, 700);
+            letter-spacing: -4px;
+        }
+
+        &__arc {
+            transform: scale(0.8);
+
+            &--right {
+                transform: scale(0.8) rotate(180deg);
+            }
+        }
+    }
+
+    @include media(xs) {
+        &__visual {
+            padding: 0 50px;
+        }
+
+        &__code {
+            @include text(110px, 1, 700);
+            letter-spacing: -2px;
+        }
+
+        &__arc {
+            transform: scale(0.5);
+            transform-origin: center;
+
+            &--left {
+                left: -20px;
+            }
+
+            &--right {
+                right: -20px;
+                transform: scale(0.5) rotate(180deg);
+            }
+        }
+
+        &__actions {
+            flex-direction: column;
+            align-self: stretch;
+            gap: 16px;
+            margin-top: 40px;
+        }
+    }
+}

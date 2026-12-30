@@ -1,0 +1,145 @@
+@use '../vars' as *;
+@use '../mixins' as *;
+
+
+.program {
+    padding-top: 242px;
+
+    &__container {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+    }
+
+    &__title {
+        margin-top: 81px;
+    }
+
+    &__subtitle {
+        margin-top: 35px;
+    }
+
+    &__timeline {
+        margin-top: 80px;
+    }
+
+    @include media(md) {
+        padding-top: 160px;
+
+        &__title {
+            margin-top: 50px;
+        }
+
+        &__timeline {
+            margin-top: 60px;
+        }
+    }
+}
+
+// ===== timeline =====
+.timeline {
+    position: relative;
+    width: 100%;
+    height: 677px;
+    padding-top: 13px;
+    text-align: left;
+
+    // вертикальная линия
+    &::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        left: calc(50% - 3px);
+        width: 6px;
+        background: $g-purple;
+    }
+
+    &__item {
+        position: relative;
+        width: 50%;
+        height: 95px;
+
+        &:first-child {
+            height: 87px;
+        }
+
+        // засечка
+        &::after {
+            content: '';
+            position: absolute;
+            top: 45px;
+            width: 40px;
+            height: 1px;
+            background-color: $c-tick;
+        }
+
+        &:nth-child(odd) {
+            padding-right: 63px;
+            text-align: right;
+
+            &::after {
+                right: 3px;
+            }
+        }
+
+        &:nth-child(even) {
+            margin-left: 50%;
+            padding-left: 79px;
+
+            &::after {
+                left: 3px;
+            }
+        }
+    }
+
+    &__week {
+        display: block;
+        @include text(14px, 16px);
+        color: $c-grey;
+    }
+
+    &__text {
+        margin-top: 17.5px;
+        @include text(18px, 29px);
+    }
+
+    @include media(sm) {
+        height: auto;
+        padding: 0 0 0 40px;
+
+        &::before {
+            left: 0;
+        }
+
+        &__item,
+        &__item:first-child {
+            width: 100%;
+            height: auto;
+            margin: 0 0 36px;
+        }
+
+        &__item:nth-child(odd),
+        &__item:nth-child(even) {
+            margin-left: 0;
+            padding: 0;
+            text-align: left;
+
+            &::after {
+                left: -34px;
+                right: auto;
+                width: 24px;
+            }
+        }
+
+        &__item:last-child {
+            margin-bottom: 0;
+        }
+
+        &__text {
+            margin-top: 10px;
+            @include text(16px, 26px);
+        }
+    }
+}

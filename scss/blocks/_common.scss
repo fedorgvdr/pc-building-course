@@ -1,0 +1,95 @@
+@use '../vars' as *;
+@use '../mixins' as *;
+
+
+.container {
+    width: $container;
+    max-width: calc(100% - 40px);
+    margin: 0 auto;
+}
+
+// ===== btn =====
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: 44px;
+    padding: 0 30px;
+    border-radius: 22px;
+    @include text(16px, 20px);
+    color: $c-white;
+    white-space: nowrap;
+    transition: filter 0.2s, background-color 0.2s, color 0.2s;
+
+    &:hover {
+        filter: brightness(1.15);
+    }
+
+    &--purple {
+        background: $g-purple;
+    }
+
+    &--red {
+        background: $g-red;
+        font-weight: 500;
+    }
+
+    &--outline {
+        border: 1px solid $c-white;
+
+        &:hover {
+            filter: none;
+            color: $c-black;
+            background-color: $c-white;
+        }
+    }
+}
+
+// ===== title (h2 секций) =====
+.title {
+    @include text(48px, 56px, 700);
+
+    @include media(md) {
+        @include text(38px, 46px, 700);
+    }
+
+    @include media(xs) {
+        @include text(30px, 36px, 700);
+    }
+}
+
+// ===== subtitle (серый подзаголовок) =====
+.subtitle {
+    max-width: 420px;
+    @include text(16px, 26px);
+    color: $c-grey;
+}
+
+// ===== section-head (дуга + заголовок) =====
+.section-head {
+    position: relative;
+    padding-left: 128px;
+
+    &__arc {
+        position: absolute;
+        left: -2px;
+        top: -6px;
+    }
+
+    @include media(md) {
+        padding-left: 100px;
+
+        &__arc {
+            transform: scale(0.8);
+            transform-origin: left top;
+        }
+    }
+
+    @include media(xs) {
+        padding-left: 76px;
+
+        &__arc {
+            transform: scale(0.6);
+        }
+    }
+}

@@ -1,0 +1,84 @@
+@use '../vars' as *;
+@use '../mixins' as *;
+
+
+.start {
+    padding-top: 281px;
+
+    &__head .section-head__arc {
+        left: 11px;
+        top: -20px;
+    }
+
+    &__subtitle {
+        margin: 54px 0 0 5px;
+    }
+
+    &__steps {
+        margin-top: 83px;
+    }
+
+    @include media(md) {
+        padding-top: 160px;
+
+        &__subtitle {
+            margin-top: 40px;
+        }
+
+        &__steps {
+            margin-top: 60px;
+        }
+    }
+}
+
+// ===== steps =====
+.steps {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+
+    &__percent {
+        @include text(36px, 42px, 700);
+    }
+
+    &__bar {
+        display: block;
+        height: 80px;
+        margin-top: 25px;
+        background: $g-purple;
+        // сама полоска — по центру блока высотой 80px
+        background-clip: content-box;
+
+        &--100 { padding: 0; }
+        &--75  { padding: 10px 0; }
+        &--50  { padding: 25px 0; }
+        &--25  { padding: 35px 0; }
+    }
+
+    &__item:nth-child(even) &__bar {
+        background-image: $g-purple-rev;
+    }
+
+    &__text {
+        max-width: 300px;
+        margin-top: 34px;
+        @include text(14px, 22px);
+        color: $c-grey;
+    }
+
+    @include media(md) {
+        grid-template-columns: repeat(2, 1fr);
+        row-gap: 50px;
+
+        &__text {
+            padding-right: 20px;
+        }
+    }
+
+    @include media(xs) {
+        grid-template-columns: 1fr;
+
+        &__item:nth-child(even) &__bar {
+            background-image: $g-purple;
+        }
+    }
+}

@@ -1,0 +1,102 @@
+@use '../vars' as *;
+@use '../mixins' as *;
+
+
+.about {
+    padding-top: 200px;
+
+    &__container {
+        display: flex;
+        gap: 134px;
+    }
+
+    &__media {
+        position: relative;
+        flex-shrink: 0;
+        width: 526px;
+        height: 498px;
+    }
+
+    &__frame {
+        position: absolute;
+        inset: 0;
+        border: 32px solid transparent;
+        border-image: $g-purple 1;
+    }
+
+    &__img {
+        position: absolute;
+        left: 80px;
+        top: 95px;
+        width: 380px;
+        max-width: none;
+    }
+
+    &__content {
+        flex: 1;
+        max-width: 636px;
+        padding-top: 75px;
+    }
+
+    &__text {
+        margin: 49px 0 0 5px;
+        @include text(16px, 26px);
+    }
+
+    @include media(lg) {
+        &__container {
+            gap: 60px;
+        }
+
+        &__media {
+            width: 440px;
+            height: 420px;
+        }
+
+        &__img {
+            left: 64px;
+            top: 80px;
+            width: 320px;
+        }
+
+        &__content {
+            padding-top: 30px;
+        }
+    }
+
+    @include media(md) {
+        padding-top: 120px;
+
+        &__container {
+            flex-direction: column;
+            align-items: center;
+            gap: 100px;
+        }
+
+        &__content {
+            max-width: none;
+            padding-top: 0;
+        }
+
+        &__text {
+            margin-top: 30px;
+        }
+    }
+
+    @include media(xs) {
+        &__media {
+            width: 280px;
+            height: 266px;
+        }
+
+        &__frame {
+            border-width: 20px;
+        }
+
+        &__img {
+            left: 40px;
+            top: 50px;
+            width: 204px;
+        }
+    }
+}

@@ -1,0 +1,108 @@
+@use '../vars' as *;
+@use '../mixins' as *;
+
+
+.stats {
+    height: 130px;
+    background-color: $c-dark;
+
+    &__container {
+        display: flex;
+        align-items: flex-start;
+        height: 100%;
+    }
+
+    &__btn {
+        flex-shrink: 0;
+        margin-top: 43px;
+        padding: 0 31px;
+    }
+
+    &__list {
+        display: grid;
+        grid-template-columns: auto auto;
+        column-gap: 30px;
+        row-gap: 14px;
+        margin: 37px 0 0 80px;
+    }
+
+    &__label {
+        @include text(16px, 20px);
+        color: $c-grey-dark;
+    }
+
+    &__value {
+        @include text(16px, 20px, 700);
+    }
+
+    &__progress {
+        width: 714px;
+        margin: 36px 0 0 auto;
+    }
+
+    @include media(lg) {
+        height: auto;
+        padding: 30px 0;
+
+        &__container {
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 30px 60px;
+        }
+
+        &__btn,
+        &__list,
+        &__progress {
+            margin: 0;
+        }
+
+        &__progress {
+            flex: 1 1 100%;
+            width: auto;
+        }
+    }
+
+    @include media(xs) {
+        &__container {
+            flex-direction: column;
+            align-items: flex-start;
+        }
+    }
+}
+
+// ===== progress =====
+.progress {
+    &__head {
+        display: flex;
+        gap: 31px;
+        @include text(16px, 20px);
+    }
+
+    &__label {
+        color: $c-grey-dark;
+    }
+
+    &__value {
+        font-weight: 700;
+    }
+
+    &__bar {
+        height: 6px;
+        margin-top: 11px;
+        background-color: $c-white;
+    }
+
+    &__fill {
+        display: block;
+        height: 100%;
+        background: $g-red;
+    }
+
+    &__scale {
+        display: flex;
+        justify-content: space-between;
+        margin-top: 6px;
+        @include text(16px, 20px);
+        color: $c-grey-dark;
+    }
+}

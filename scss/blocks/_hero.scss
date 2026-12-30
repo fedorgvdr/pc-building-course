@@ -1,0 +1,97 @@
+@use '../vars' as *;
+@use '../mixins' as *;
+
+
+.hero {
+    height: 830px;
+    padding-top: 271px;
+    background: $c-black url('../img/hero-bg.jpg') center / cover no-repeat;
+
+    &__title {
+        @include text(64px, 90px, 700);
+    }
+
+    &__timer {
+        margin-top: 49px;
+    }
+
+    @include media(lg) {
+        height: auto;
+        padding: 200px 0 120px;
+        background-position: 70% center;
+    }
+
+    @include media(md) {
+        &__title {
+            @include text(48px, 64px, 700);
+        }
+    }
+
+    @include media(sm) {
+        padding: 140px 0 80px;
+        background-image: linear-gradient(rgba($c-black, 0.55), rgba($c-black, 0.55)), url('../img/hero-bg.jpg');
+
+        &__title {
+            @include text(36px, 46px, 700);
+        }
+
+        &__timer {
+            margin-top: 36px;
+        }
+    }
+
+    @include media(xs) {
+        &__title {
+            @include text(30px, 40px, 700);
+
+            br {
+                display: none;
+            }
+        }
+    }
+}
+
+// ===== timer =====
+.timer {
+    display: flex;
+    gap: 30px;
+
+    &__item {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        height: 112px;
+        padding: 24px 31px 0;
+        background-color: $c-dark;
+    }
+
+    &__value {
+        @include text(36px, 42px, 700);
+        font-variant-numeric: tabular-nums;
+    }
+
+    &__label {
+        margin-top: 5px;
+        @include text(15px, 18px);
+        letter-spacing: 0.3px;
+        color: $c-grey-dark;
+    }
+
+    @include media(xs) {
+        gap: 10px;
+
+        &__item {
+            flex: 1;
+            height: 90px;
+            padding: 18px 0 0;
+        }
+
+        &__value {
+            @include text(28px, 34px, 700);
+        }
+
+        &__label {
+            font-size: 12px;
+        }
+    }
+}
