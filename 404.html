@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Страница не найдена — 404</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="page">
+
+    <!-- ===== HEADER ===== -->
+    <header class="header">
+        <div class="header__inner">
+            <a class="header__logo logo" href="index.html">
+                <img class="logo__img" src="img/logo.png" alt="Логотип">
+            </a>
+
+            <nav class="header__nav nav">
+                <ul class="nav__list">
+                    <li class="nav__item"><a class="nav__link" href="index.html">Главная</a></li>
+                    <li class="nav__item"><a class="nav__link" href="index.html#about">Курсы</a></li>
+                    <li class="nav__item"><a class="nav__link" href="index.html#program">Расписание</a></li>
+                    <li class="nav__item"><a class="nav__link" href="index.html#teachers">Преподаватели</a></li>
+                    <li class="nav__item"><a class="nav__link" href="index.html#subscribe">Рассылка</a></li>
+                    <li class="nav__item"><a class="nav__link" href="#footer">Контакты</a></li>
+                </ul>
+            </nav>
+
+            <a class="header__btn btn btn--purple" href="404.html">Зайти в кабинет</a>
+
+            <button class="header__burger burger" type="button" aria-label="Меню">
+                <span class="burger__line"></span>
+            </button>
+        </div>
+    </header>
+
+    <main class="main">
+
+        <!-- ===== ERROR 404 ===== -->
+        <section class="error">
+            <div class="error__container container">
+                <div class="error__visual">
+                    <img class="error__arc error__arc--left" src="img/arc-1.png" alt="">
+                    <img class="error__arc error__arc--right" src="img/arc-4.png" alt="">
+                    <p class="error__code">404</p>
+                </div>
+                <h1 class="error__title title">Страница не найдена</h1>
+                <p class="error__text subtitle">Похоже, эта деталь ещё не установлена в корпус. Личный кабинет сейчас в разработке — загляните сюда чуть позже.</p>
+                <div class="error__actions">
+                    <a class="error__btn btn btn--red" href="index.html">На главную</a>
+                    <a class="error__btn btn btn--outline" href="index.html#program">Программа курса</a>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ===== FOOTER ===== -->
+    <footer class="footer" id="footer">
+        <div class="footer__container container">
+            <ul class="footer__social social">
+                <li class="social__item"><a class="social__link" href="#" aria-label="ВКонтакте"><img class="social__icon" src="img/vk.png" alt=""></a></li>
+                <li class="social__item"><a class="social__link" href="#" aria-label="YouTube"><img class="social__icon" src="img/youtube.png" alt=""></a></li>
+                <li class="social__item"><a class="social__link" href="#" aria-label="Facebook"><img class="social__icon" src="img/facebook.png" alt=""></a></li>
+                <li class="social__item"><a class="social__link" href="#" aria-label="Instagram"><img class="social__icon" src="img/instagram.png" alt=""></a></li>
+            </ul>
+            <p class="footer__copy">Templates #18. More on Figma.info</p>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+</body>
+</html>
