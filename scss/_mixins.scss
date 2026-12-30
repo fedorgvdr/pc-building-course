@@ -1,0 +1,20 @@
+@use 'sass:map';
+@use 'vars' as *;
+
+@mixin media($bp) {
+    @media (max-width: map.get($breakpoints, $bp)) {
+        @content;
+    }
+}
+
+@mixin text($size, $lh, $weight: 400) {
+    font-size: $size;
+    line-height: $lh;
+    font-weight: $weight;
+}
+
+@mixin reset-list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}

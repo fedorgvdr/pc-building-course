@@ -1,0 +1,33 @@
+// ===== Цвета =====
+$c-black: #000;
+$c-white: #fff;
+$c-dark: #121212;        // плашки таймера, полоса статистики
+$c-grey-dark: #727272;   // подписи в статистике и таймере
+$c-grey: #878787;        // подзаголовки, мелкий текст
+$c-grey-light: #cfcfcf;  // текст карточек, футер
+$c-line: #545454;        // линии сетки партнеров
+$c-tick: #4d4d4d;        // засечки таймлайна
+$c-input: #404040;
+$c-placeholder: #dbdbdb;
+$c-grid: #0c0c0c;        // клетка фона
+
+// градики
+$g-purple: linear-gradient(90deg, #c89afc 0%, #7c6afa 100%);
+$g-purple-rev: linear-gradient(90deg, #7c6afa 0%, #c89afc 100%);
+$g-red: linear-gradient(90deg, #e65d50 0%, #3b0b44 100%);
+
+
+$font: 'Roboto', Arial, sans-serif;
+
+// сетка
+$container: 1296px;
+$header-width: 1760px;
+
+
+$breakpoints: (
+    xl: 1360px,
+    lg: 1200px,
+    md: 992px,
+    sm: 768px,
+    xs: 480px,
+);
